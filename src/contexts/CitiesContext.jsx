@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useReducer } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useReducer,
+} from "react";
 
 const URL = "http://localhost:3000";
 
@@ -79,7 +85,8 @@ function CitiesProvider({ children }) {
     fetchCities();
   }, []);
 
-  async function getCity(id) {
+  // to not get infinite loop by using in city component
+  const getCity = useCallback(async function getCity(id) {
     if (Number(id) === currentCity.id) return;
 
     dispatch({ type: "loading" });
@@ -95,7 +102,7 @@ function CitiesProvider({ children }) {
         payload: "There was an error Loading cities...",
       });
     }
-  }
+  });
 
   async function createCity(newCity) {
     dispatch({ type: "loading" });
